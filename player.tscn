@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://h23uy0egwnd0"]
+
+[ext_resource type="Script" uid="uid://cpgf3kgrmh4m" path="res://player.gd" id="1_4flbx"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4flbx"]
+resource_local_to_scene = true
+radius = 15.0
+height = 200.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4flbx"]
+size = Vector2(30, 200)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_4flbx")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("CapsuleMesh_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4flbx")
+
+[node name="ColorCycleCooldown" type="Timer" parent="."]
+
+[connection signal="timeout" from="ColorCycleCooldown" to="." method="_on_color_cycle_cooldown_timeout"]

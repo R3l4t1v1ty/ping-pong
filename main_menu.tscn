@@ -1,0 +1,183 @@
+[gd_scene load_steps=6 format=3 uid="uid://c506algoevp74"]
+
+[ext_resource type="Script" uid="uid://ytwsv2fijqq1" path="res://main_menu.gd" id="1_06t4h"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_rhts7"]
+font_size = 144
+
+[sub_resource type="LabelSettings" id="LabelSettings_7vrkn"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_fu7sn"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_06t4h"]
+font_size = 32
+
+[node name="MainMenu" type="Node2D"]
+script = ExtResource("1_06t4h")
+
+[node name="Title" type="Label" parent="."]
+offset_right = 1366.0
+offset_bottom = 300.0
+text = "PONG"
+label_settings = SubResource("LabelSettings_rhts7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CC" type="CenterContainer" parent="."]
+offset_top = 300.0
+offset_right = 1366.0
+offset_bottom = 768.0
+
+[node name="Main" type="VBoxContainer" parent="CC"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PlayBtn" type="Button" parent="CC/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Play"
+
+[node name="SettingsBtn" type="Button" parent="CC/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Settings"
+
+[node name="AboutBtn" type="Button" parent="CC/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "About"
+
+[node name="QuitBtn" type="Button" parent="CC/Main"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Quit"
+
+[node name="Play" type="VBoxContainer" parent="CC"]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="CC/Play"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Start"
+
+[node name="HumanEnemy" type="CheckBox" parent="CC/Play"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Human Enemy"
+
+[node name="Level" type="HBoxContainer" parent="CC/Play"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CC/Play/Level"]
+layout_mode = 2
+text = "Bot Level:"
+label_settings = SubResource("LabelSettings_7vrkn")
+
+[node name="Bot" type="HSlider" parent="CC/Play/Level"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+max_value = 4.0
+
+[node name="Speed" type="HBoxContainer" parent="CC/Play"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CC/Play/Speed"]
+layout_mode = 2
+text = "Ball Speed:"
+label_settings = SubResource("LabelSettings_7vrkn")
+
+[node name="Ball" type="HSlider" parent="CC/Play/Speed"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+min_value = 500.0
+max_value = 1000.0
+value = 500.0
+
+[node name="Back" type="Button" parent="CC/Play"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[node name="Settings" type="VBoxContainer" parent="CC"]
+visible = false
+layout_mode = 2
+
+[node name="Fullscreen" type="CheckBox" parent="CC/Settings"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 32
+text = "Fullscreen"
+
+[node name="Volume" type="HBoxContainer" parent="CC/Settings"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CC/Settings/Volume"]
+layout_mode = 2
+text = "Music Vol:"
+label_settings = SubResource("LabelSettings_7vrkn")
+
+[node name="MainVolSlider" type="HSlider" parent="CC/Settings/Volume"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="SFX" type="HBoxContainer" parent="CC/Settings"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Label" type="Label" parent="CC/Settings/SFX"]
+layout_mode = 2
+text = "SFX Vol:"
+label_settings = SubResource("LabelSettings_fu7sn")
+
+[node name="SFXVolSlider" type="HSlider" parent="CC/Settings/SFX"]
+custom_minimum_size = Vector2(500, 100)
+layout_mode = 2
+max_value = 1.0
+step = 0.001
+
+[node name="Back" type="Button" parent="CC/Settings"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[node name="About" type="VBoxContainer" parent="CC"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="CC/About"]
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+text = "CC0 License or whatever... Made this instead of working...
+
+Made by me, R3l4t1v1ty and moral support of MadHatter (by moral I mean money 
+because he is actualy not wasting time)."
+label_settings = SubResource("LabelSettings_06t4h")
+autowrap_mode = 2
+
+[node name="Back" type="Button" parent="CC/About"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Back"
+
+[connection signal="pressed" from="CC/Main/PlayBtn" to="." method="_on_play_btn_pressed"]
+[connection signal="pressed" from="CC/Main/SettingsBtn" to="." method="_on_settings_btn_pressed"]
+[connection signal="pressed" from="CC/Main/AboutBtn" to="." method="_on_about_btn_pressed"]
+[connection signal="pressed" from="CC/Main/QuitBtn" to="." method="_on_quit_btn_pressed"]
+[connection signal="pressed" from="CC/Play/Start" to="." method="_on_start_pressed"]
+[connection signal="toggled" from="CC/Play/HumanEnemy" to="." method="_on_human_enemy_toggled"]
+[connection signal="value_changed" from="CC/Play/Level/Bot" to="." method="_on_bot_value_changed"]
+[connection signal="value_changed" from="CC/Play/Speed/Ball" to="." method="_on_ball_value_changed"]
+[connection signal="pressed" from="CC/Play/Back" to="." method="_on_back_pressed"]
+[connection signal="toggled" from="CC/Settings/Fullscreen" to="." method="_on_fullscreen_toggled"]
+[connection signal="value_changed" from="CC/Settings/Volume/MainVolSlider" to="." method="_on_main_vol_slider_value_changed"]
+[connection signal="value_changed" from="CC/Settings/SFX/SFXVolSlider" to="." method="_on_sfx_vol_slider_value_changed"]
+[connection signal="pressed" from="CC/Settings/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CC/About/Back" to="." method="_on_back_pressed"]

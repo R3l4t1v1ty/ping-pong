@@ -1,0 +1,105 @@
+[gd_scene load_steps=13 format=3 uid="uid://dpc4q0q8m0bs5"]
+
+[ext_resource type="PackedScene" uid="uid://h23uy0egwnd0" path="res://player.tscn" id="1_6e7u2"]
+[ext_resource type="Script" uid="uid://d0u5msp3y04um" path="res://field.gd" id="1_ujqnb"]
+[ext_resource type="PackedScene" uid="uid://b2eolja5kbnqq" path="res://enemy.tscn" id="2_ujqnb"]
+[ext_resource type="PackedScene" uid="uid://feju8lljny7b" path="res://ball.tscn" id="4_srqns"]
+[ext_resource type="PackedScene" uid="uid://q5bkfoc6js8f" path="res://hud.tscn" id="5_vm625"]
+[ext_resource type="Texture2D" uid="uid://beouph4watolt" path="res://icon.svg" id="6_gj8yl"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_srqns"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vm625"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ujqnb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_vm625"]
+resource_local_to_scene = true
+size = Vector3(1366, 10, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gj8yl"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_gj8yl"]
+resource_local_to_scene = true
+size = Vector3(1366, 10, 1)
+
+[node name="Field" type="Node2D"]
+script = ExtResource("1_ujqnb")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(671, 158)
+texture = ExtResource("6_gj8yl")
+
+[node name="Player" parent="." instance=ExtResource("1_6e7u2")]
+position = Vector2(50, 329)
+
+[node name="BallLocation" type="Marker2D" parent="Player"]
+position = Vector2(40, 0)
+
+[node name="Enemy" parent="." instance=ExtResource("2_ujqnb")]
+position = Vector2(1316, 329)
+
+[node name="BallLocation" type="Marker2D" parent="Enemy"]
+position = Vector2(-40, 0)
+
+[node name="Bounds" type="Node2D" parent="."]
+
+[node name="FieldBoundLeft" type="Area2D" parent="Bounds"]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/FieldBoundLeft"]
+shape = SubResource("WorldBoundaryShape2D_srqns")
+
+[node name="FieldBoundRight" type="Area2D" parent="Bounds"]
+position = Vector2(1366, 0)
+rotation = -1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/FieldBoundRight"]
+shape = SubResource("WorldBoundaryShape2D_vm625")
+
+[node name="FieldBoundUp" type="StaticBody2D" parent="Bounds"]
+position = Vector2(683, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/FieldBoundUp"]
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_ujqnb")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Bounds/FieldBoundUp"]
+modulate = Color(0.0745098, 0.0862745, 0.0980392, 1)
+mesh = SubResource("BoxMesh_vm625")
+
+[node name="TimerUp" type="Timer" parent="Bounds/FieldBoundUp"]
+wait_time = 0.15
+
+[node name="FieldBoundDown" type="StaticBody2D" parent="Bounds"]
+position = Vector2(683, 768)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bounds/FieldBoundDown"]
+shape = SubResource("WorldBoundaryShape2D_gj8yl")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Bounds/FieldBoundDown"]
+modulate = Color(0.0745098, 0.0862745, 0.0980392, 1)
+mesh = SubResource("BoxMesh_gj8yl")
+
+[node name="TimerDown" type="Timer" parent="Bounds/FieldBoundDown"]
+wait_time = 0.15
+
+[node name="Ball" parent="." instance=ExtResource("4_srqns")]
+position = Vector2(578, 314)
+
+[node name="BallReappearTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="RobotServeTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="HUD" parent="." instance=ExtResource("5_vm625")]
+
+[connection signal="score_changed" from="." to="HUD" method="_on_field_score_changed"]
+[connection signal="body_entered" from="Bounds/FieldBoundLeft" to="." method="_on_field_bound_left_body_entered"]
+[connection signal="body_entered" from="Bounds/FieldBoundRight" to="." method="_on_field_bound_right_body_entered"]
+[connection signal="timeout" from="Bounds/FieldBoundUp/TimerUp" to="." method="_on_timer_up_timeout"]
+[connection signal="timeout" from="Bounds/FieldBoundDown/TimerDown" to="." method="_on_timer_down_timeout"]
+[connection signal="side_hit" from="Ball" to="." method="_on_ball_side_hit"]
+[connection signal="timeout" from="BallReappearTimer" to="." method="_on_ball_reappear_timer_timeout"]
+[connection signal="timeout" from="RobotServeTimer" to="." method="_on_robot_serve_timer_timeout"]

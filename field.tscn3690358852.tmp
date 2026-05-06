@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://dpc4q0q8m0bs5"]
+
+[ext_resource type="PackedScene" uid="uid://h23uy0egwnd0" path="res://player.tscn" id="1_6e7u2"]
+[ext_resource type="Script" uid="uid://d0u5msp3y04um" path="res://field.gd" id="1_ujqnb"]
+[ext_resource type="PackedScene" uid="uid://b2eolja5kbnqq" path="res://enemy.tscn" id="2_ujqnb"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_srqns"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_vm625"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ujqnb"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gj8yl"]
+
+[node name="Field" type="Node2D"]
+script = ExtResource("1_ujqnb")
+
+[node name="Player" parent="." instance=ExtResource("1_6e7u2")]
+position = Vector2(42, 321)
+
+[node name="Enemy" parent="." instance=ExtResource("2_ujqnb")]
+position = Vector2(1106, 310)
+
+[node name="FieldBoundLeft" type="Area2D" parent="."]
+rotation = 1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FieldBoundLeft"]
+shape = SubResource("WorldBoundaryShape2D_srqns")
+
+[node name="FieldBoundRight" type="Area2D" parent="."]
+rotation = -1.5708
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FieldBoundRight"]
+shape = SubResource("WorldBoundaryShape2D_vm625")
+
+[node name="FieldBoundUp" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FieldBoundUp"]
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_ujqnb")
+
+[node name="FieldBoundDown" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FieldBoundDown"]
+shape = SubResource("WorldBoundaryShape2D_gj8yl")
